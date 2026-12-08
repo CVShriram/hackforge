@@ -1,0 +1,153 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "hackforge",
+
+  // Global guardrails. Last matching rule wins, so broad denials/asks stay last.
+  "permissions": [
+    { "action": "shell", "resource": "git push --force*", "effect": "deny" },
+    { "action": "shell", "resource": "git push -f*", "effect": "deny" },
+    { "action": "shell", "resource": "git reset --hard*", "effect": "ask" },
+    { "action": "shell", "resource": "git clean -fdx*", "effect": "ask" },
+    { "action": "shell", "resource": "rm -rf *", "effect": "ask" },
+    { "action": "shell", "resource": "Remove-Item * -Recurse*", "effect": "ask" },
+    { "action": "shell", "resource": "git push *", "effect": "ask" },
+    { "action": "shell", "resource": "gh repo create*", "effect": "ask" },
+    { "action": "shell", "resource": "npm publish*", "effect": "ask" },
+    { "action": "shell", "resource": "vercel * --prod*", "effect": "ask" },
+    { "action": "shell", "resource": "fly deploy*", "effect": "ask" },
+    { "action": "shell", "resource": "terraform apply*", "effect": "ask" },
+    { "action": "shell", "resource": "kubectl apply*", "effect": "ask" },
+    { "action": "edit", "resource": ".env", "effect": "deny" },
+    { "action": "edit", "resource": "**/.env", "effect": "deny" },
+    { "action": "edit", "resource": "**/*.pem", "effect": "deny" },
+    { "action": "edit", "resource": "**/*.key", "effect": "deny" },
+    { "action": "edit", "resource": "**/secrets/**", "effect": "deny" },
+    { "action": "read", "resource": ".env", "effect": "deny" },
+    { "action": "read", "resource": "**/.env", "effect": "deny" },
+    { "action": "read", "resource": "**/secrets/**", "effect": "deny" }
+  ],
+
+  "agents": {
+    "hackforge": {
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "subagent", "resource": "problem-analyst", "effect": "allow" },
+        { "action": "subagent", "resource": "researcher", "effect": "allow" },
+        { "action": "subagent", "resource": "innovation-agent", "effect": "allow" },
+        { "action": "subagent", "resource": "judge-simulator", "effect": "allow" },
+        { "action": "subagent", "resource": "product-manager", "effect": "allow" },
+        { "action": "subagent", "resource": "system-architect", "effect": "allow" },
+        { "action": "subagent", "resource": "ui-ux-designer", "effect": "allow" },
+        { "action": "subagent", "resource": "frontend-architect", "effect": "allow" },
+        { "action": "subagent", "resource": "backend-architect", "effect": "allow" },
+        { "action": "subagent", "resource": "database-engineer", "effect": "allow" },
+        { "action": "subagent", "resource": "frontend-developer", "effect": "allow" },
+        { "action": "subagent", "resource": "backend-developer", "effect": "allow" },
+        { "action": "subagent", "resource": "ai-ml-engineer", "effect": "allow" },
+        { "action": "subagent", "resource": "integration-engineer", "effect": "allow" },
+        { "action": "subagent", "resource": "qa-engineer", "effect": "allow" },
+        { "action": "subagent", "resource": "debugging-engineer", "effect": "allow" },
+        { "action": "subagent", "resource": "security-engineer", "effect": "allow" },
+        { "action": "subagent", "resource": "code-reviewer", "effect": "allow" },
+        { "action": "subagent", "resource": "devops-engineer", "effect": "allow" },
+        { "action": "subagent", "resource": "deployment-engineer", "effect": "allow" },
+        { "action": "subagent", "resource": "pitch-agent", "effect": "allow" }
+      ]
+    },
+
+    "problem-analyst": {
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "deny" },
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "edit", "resource": "docs/analysis/problem/**", "effect": "allow" }
+      ]
+    },
+    "researcher": {
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "deny" },
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "edit", "resource": "docs/analysis/research/**", "effect": "allow" }
+      ]
+    },
+    "innovation-agent": {
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "deny" },
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "edit", "resource": "docs/analysis/ideas/**", "effect": "allow" }
+      ]
+    },
+    "judge-simulator": {
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "deny" },
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "edit", "resource": "docs/analysis/metrics/**", "effect": "allow" },
+        { "action": "edit", "resource": "docs/analysis/evaluation/**", "effect": "allow" }
+      ]
+    },
+    "product-manager": {
+      "permissions": [ { "action": "subagent", "resource": "*", "effect": "deny" } ]
+    },
+    "system-architect": {
+      "permissions": [ { "action": "subagent", "resource": "*", "effect": "deny" } ]
+    },
+    "ui-ux-designer": {
+      "permissions": [ { "action": "subagent", "resource": "*", "effect": "deny" } ]
+    },
+    "frontend-architect": {
+      "permissions": [ { "action": "subagent", "resource": "*", "effect": "deny" } ]
+    },
+    "backend-architect": {
+      "permissions": [ { "action": "subagent", "resource": "*", "effect": "deny" } ]
+    },
+    "database-engineer": {
+      "permissions": [ { "action": "subagent", "resource": "*", "effect": "deny" } ]
+    },
+    "frontend-developer": {
+      "permissions": [ { "action": "subagent", "resource": "*", "effect": "deny" } ]
+    },
+    "backend-developer": {
+      "permissions": [ { "action": "subagent", "resource": "*", "effect": "deny" } ]
+    },
+    "ai-ml-engineer": {
+      "permissions": [ { "action": "subagent", "resource": "*", "effect": "deny" } ]
+    },
+    "integration-engineer": {
+      "permissions": [ { "action": "subagent", "resource": "*", "effect": "deny" } ]
+    },
+    "qa-engineer": {
+      "permissions": [ { "action": "subagent", "resource": "*", "effect": "deny" } ]
+    },
+    "debugging-engineer": {
+      "permissions": [ { "action": "subagent", "resource": "*", "effect": "deny" } ]
+    },
+    "security-engineer": {
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "edit", "resource": "docs/security/**", "effect": "allow" },
+        { "action": "edit", "resource": "SECURITY_REPORT.md", "effect": "allow" }
+      ]
+    },
+    "code-reviewer": {
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "edit", "resource": "docs/reviews/**", "effect": "allow" },
+        { "action": "edit", "resource": "CODE_REVIEW.md", "effect": "allow" }
+      ]
+    },
+    "devops-engineer": {
+      "permissions": [ { "action": "subagent", "resource": "*", "effect": "deny" } ]
+    },
+    "deployment-engineer": {
+      "permissions": [ { "action": "subagent", "resource": "*", "effect": "deny" } ]
+    },
+    "pitch-agent": {
+      "permissions": [ { "action": "subagent", "resource": "*", "effect": "deny" } ]
+    }
+  }
+}
