@@ -186,17 +186,34 @@ function extractTitle(text) {
   return match ? match[1].trim() : "Untitled problem";
 }
 
-function extractUsage(events) {
-  const keys = [
-    "inputTokens", "outputTokens", "totalTokens", "tokens", "cost",
-    "input_tokens", "output_tokens", "total_tokens", "totalCost",
-  ];
+export function extractUsage(events) {
   const totals = {};
+  const add = (key, value) => {
+    if (typeof value === "number" && Number.isFinite(value)) totals[key] = (totals[key] || 0) + value;
+  };
+
   for (const event of events) {
-    for (const found of collectNumbers(event, keys)) {
-      totals[found.key] = (totals[found.key] || 0) + found.value;
+    // OpenCode V2 step_finish shape:
+    // { type: "step_finish", part: { tokens: { input, output, reasoning, cache: { read, write } }, cost } }
+    const tokens = event?.part?.tokens;
+    if (tokens && typeof tokens === "object") {
+      add("inputTokens", tokens.input);
+      add("outputTokens", tokens.output);
+      add("reasoningTokens", tokens.reasoning);
+      add("cacheReadTokens", tokens.cache?.read);
+      add("cacheWriteTokens", tokens.cache?.write);
+      const total = ["input", "output", "reasoning"]
+        .map((key) => (typeof tokens[key] === "number" ? tokens[key] : 0))
+        .reduce((sum, value) => sum + value, 0);
+      if (total > 0) add("totalTokens", total);
     }
+    add("cost", event?.part?.cost);
+
+    // Fallbacks for providers or versions that report flat token counters.
+    const keys = ["inputTokens", "outputTokens", "totalTokens", "input_tokens", "output_tokens", "total_tokens", "totalCost"];
+    for (const found of collectNumbers(event, keys)) add(found.key, found.value);
   }
+
   return Object.keys(totals).length ? totals : null;
 }
 
