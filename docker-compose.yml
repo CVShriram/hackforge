@@ -1,0 +1,10 @@
+services:
+  hackforge:
+    build: .
+    image: hackforge:local
+    working_dir: /workspace
+    volumes:
+      - ./:/workspace
+    # No secrets are declared here. Pass provider credentials through your shell
+    # environment or a host secret store, never by committing a .env file.
+    command: ["status"]

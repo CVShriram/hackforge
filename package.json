@@ -1,0 +1,40 @@
+{
+  "name": "hackforge",
+  "version": "1.0.0",
+  "description": "HACKFORGE - an autonomous multi-agent software engineering platform for hackathons, built on OpenCode.",
+  "type": "module",
+  "bin": {
+    "hackforge": "./bin/hackforge.mjs"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "validate": "node bin/hackforge.mjs validate",
+    "doctor": "node bin/hackforge.mjs doctor",
+    "bench": "node bin/hackforge.mjs bench",
+    "live-test": "node scripts/live-check.mjs",
+    "check": "node --test \"test/*.test.mjs\" && node bin/hackforge.mjs validate"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "opencode",
+    "ai-agents",
+    "multi-agent",
+    "hackathon",
+    "orchestration",
+    "software-engineering"
+  ],
+  "license": "MIT",
+  "files": [
+    ".opencode",
+    "bin",
+    "src",
+    "templates",
+    "scripts",
+    "AGENTS.md",
+    "opencode.jsonc",
+    "README.md",
+    "LICENSE"
+  ]
+}

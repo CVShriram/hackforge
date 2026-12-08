@@ -1,0 +1,17 @@
+node_modules
+.git
+.gitignore
+.github
+.hackforge
+.env
+.env.*
+*.log
+coverage
+dist
+build
+test-results
+playwright-report
+benchmarks/results
+Dockerfile
+docker-compose.yml
+.dockerignore
