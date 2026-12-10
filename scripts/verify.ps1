@@ -3,7 +3,7 @@ $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 
 Write-Host "== Unit tests ==" -ForegroundColor Cyan
-node --test "test/*.test.mjs"
+node --test
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 Write-Host "`n== Configuration validation ==" -ForegroundColor Cyan

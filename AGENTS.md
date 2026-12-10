@@ -1,4 +1,4 @@
-﻿# HACKFORGE repository instructions
+# HACKFORGE repository instructions
 
 HACKFORGE is an autonomous multi-agent software engineering platform for hackathons, built on OpenCode V2. The repository ships:
 
@@ -11,7 +11,7 @@ HACKFORGE is an autonomous multi-agent software engineering platform for hackath
 ## Local commands
 
 ```powershell
-node --test "test/*.test.mjs"  # unit tests (Node 20+)
+node --test                    # unit tests (Node 20+)
 node bin/hackforge.mjs validate # validate agents, skills, commands, permissions, secrets
 node bin/hackforge.mjs doctor   # check Node, Git and the OpenCode CLI
 node bin/hackforge.mjs bench --profile plan
@@ -46,7 +46,7 @@ test(cli): cover scaffold refusal without --force
 ## Working on the orchestration system
 
 1. Read `src/stages.mjs` and `src/state.mjs` before changing scheduling.
-2. Run `node --test "test/*.test.mjs"` after every change.
+2. Run `node --test` after every change.
 3. Run `node bin/hackforge.mjs validate` after editing agents, skills, commands or config.
 4. Test a live orchestration with `npm run live-test` when changing agent prompts or permissions.
 
