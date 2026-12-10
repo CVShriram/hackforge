@@ -298,6 +298,8 @@ npm run check                    # tests + validation
 
 The **live test** is the important one: it creates a sandbox project, runs the real `hackforge` agent through the OpenCode CLI, parses the JSON event stream, and asserts that a specialist was actually launched and that state was updated. Configuration files alone do not pass it.
 
+> **Recorded 2026-12-08:** the live test exited `0` in 149.7s, launched `problem-analyst`, and completed task `1.1` with a verified 10.8 KB evidence file. The `plan` benchmark was run on all three problems; one timed out at 20 minutes while progressing, two stopped on the provider's free-usage limit (HTTP 429). Results are recorded verbatim in [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md).
+
 See [TESTING.md](TESTING.md) for details and how to run the test suite on a clean machine.
 
 ---

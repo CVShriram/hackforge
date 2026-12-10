@@ -73,6 +73,17 @@ What it does:
    - the process exited successfully (or reports the exact failure if not).
 7. Writes `result.json` and prints a pass/fail report.
 
+### Recorded live run (2026-12-08)
+
+| Check | Observed |
+| --- | --- |
+| OpenCode exited successfully | exit `0`, 149.7s |
+| Specialist launched | `problem-analyst` (detected in the JSON event stream) |
+| State file exists | yes, `.hackforge/state.json` in the sandbox |
+| Task completed with evidence | `1.1` — `docs/analysis/problem/PROBLEM_BRIEF.md` written and verified (10,864 bytes, 111 lines) |
+
+The generated brief used explicit `[FACT]` / `[ASSUMPTION]` tags and stated that no research dossier existed yet, so it did not invent market statistics. That is the behaviour the orchestrator is supposed to enforce.
+
 If the CLI or model is unavailable, the test fails with the exact reason. It does not silently skip.
 
 ### Cost and time

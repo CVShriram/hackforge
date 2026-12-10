@@ -1,0 +1,136 @@
+{
+  "runId": "2026-12-08T16-58-54-463Z-plan",
+  "profile": "plan",
+  "profileDescription": "Stages S1–S3: problem intelligence, research/idea selection, MVP definition.",
+  "generatedAt": "2026-12-08T17:26:24.411Z",
+  "opencode": {
+    "command": "C:\\Users\\DELL\\AppData\\Roaming\\ai.opencode.desktop\\cli\\2.3.2-x64\\opencode-cli.exe",
+    "version": "1.0.0"
+  },
+  "results": [
+    {
+      "problem": {
+        "file": "accessible-transit.md",
+        "slug": "accessible-transit",
+        "title": "Accessible Transit Planner"
+      },
+      "profile": "plan",
+      "startedAt": "2026-12-08T16:58:54.563Z",
+      "finishedAt": "2026-12-08T17:18:54.729Z",
+      "durationSeconds": 1200.1,
+      "exitCode": null,
+      "timedOut": true,
+      "agentLaunches": [
+        "researcher",
+        "problem-analyst",
+        "judge-simulator",
+        "innovation-agent",
+        "product-manager"
+      ],
+      "planCompleted": false,
+      "planSeconds": null,
+      "mvpProduced": false,
+      "tasks": {
+        "total": 34,
+        "completed": 5,
+        "skipped": 0,
+        "inProgress": 1,
+        "pending": 28,
+        "blocked": 0
+      },
+      "usage": {
+        "inputTokens": 98758,
+        "outputTokens": 6502,
+        "reasoningTokens": 5043,
+        "cacheReadTokens": 892416,
+        "cacheWriteTokens": 0,
+        "totalTokens": 110303,
+        "cost": 0
+      },
+      "rawLog": ".hackforge/bench/2026-12-08T16-58-54-463Z-plan/accessible-transit.jsonl",
+      "stderrSample": "",
+      "notes": [
+        "Run hit the timeout and was terminated.",
+        "OpenCode exited with code null.",
+        "MVP time is intentionally null: the plan profile stops before implementation."
+      ]
+    },
+    {
+      "problem": {
+        "file": "campus-lost-and-found.md",
+        "slug": "campus-lost-and-found",
+        "title": "Campus Lost & Found"
+      },
+      "profile": "plan",
+      "startedAt": "2026-12-08T17:18:54.791Z",
+      "finishedAt": "2026-12-08T17:26:22.004Z",
+      "durationSeconds": 447.2,
+      "exitCode": 1,
+      "timedOut": false,
+      "agentLaunches": [
+        "problem-analyst",
+        "researcher"
+      ],
+      "planCompleted": false,
+      "planSeconds": null,
+      "mvpProduced": false,
+      "tasks": {
+        "total": 34,
+        "completed": 1,
+        "skipped": 0,
+        "inProgress": 0,
+        "pending": 33,
+        "blocked": 0
+      },
+      "usage": {
+        "inputTokens": 40296,
+        "outputTokens": 2138,
+        "reasoningTokens": 507,
+        "cacheReadTokens": 59904,
+        "cacheWriteTokens": 0,
+        "totalTokens": 42941,
+        "cost": 0
+      },
+      "rawLog": ".hackforge/bench/2026-12-08T16-58-54-463Z-plan/campus-lost-and-found.jsonl",
+      "stderrSample": "",
+      "notes": [
+        "OpenCode exited with code 1.",
+        "MVP time is intentionally null: the plan profile stops before implementation."
+      ]
+    },
+    {
+      "problem": {
+        "file": "clinic-waitlist.md",
+        "slug": "clinic-waitlist",
+        "title": "Clinic Waitlist Optimizer"
+      },
+      "profile": "plan",
+      "startedAt": "2026-12-08T17:26:22.083Z",
+      "finishedAt": "2026-12-08T17:26:24.411Z",
+      "durationSeconds": 2.3,
+      "exitCode": 1,
+      "timedOut": false,
+      "agentLaunches": [],
+      "planCompleted": false,
+      "planSeconds": null,
+      "mvpProduced": false,
+      "tasks": {
+        "total": 34,
+        "completed": 0,
+        "skipped": 0,
+        "inProgress": 0,
+        "pending": 34,
+        "blocked": 0
+      },
+      "usage": null,
+      "rawLog": ".hackforge/bench/2026-12-08T16-58-54-463Z-plan/clinic-waitlist.jsonl",
+      "stderrSample": "",
+      "notes": [
+        "OpenCode exited with code 1.",
+        "No subagent launch was detected in the JSON event stream.",
+        "MVP time is intentionally null: the plan profile stops before implementation."
+      ]
+    }
+  ],
+  "caveat": "Every value in this file comes from an observed run. null means not measured. Raw event logs are stored under .hackforge/bench (gitignored) on the machine that ran the benchmark."
+}

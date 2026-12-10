@@ -82,6 +82,12 @@ The state file is a single JSON document and claims are not cross-process locked
 
 Steps 7–8 are the differentiator: they prove the system is real, not a folder of Markdown.
 
+### Verified evidence (2026-12-08)
+
+- `npm run live-test` exited `0` in 149.7s, launched `problem-analyst`, and completed task `1.1` with a 10,864-byte, 111-line `PROBLEM_BRIEF.md` that separated `[FACT]` from `[ASSUMPTION]`.
+- `hackforge bench --profile plan` ran all three problems. The results are recorded verbatim: one 20-minute timeout while five tasks deep, and two stops on the provider's free-usage limit (HTTP 429). No pass was fabricated.
+- 50 unit/integration tests and `hackforge validate` pass on the same checkout.
+
 ---
 
 ## Honest framing
