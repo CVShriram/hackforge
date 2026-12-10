@@ -176,6 +176,8 @@ Runs real OpenCode orchestrations against `benchmarks/problems/*.md`.
 
 Outputs `results.json` and `SUMMARY.md` under `benchmarks/results/<run-id>/`. Raw JSONL event logs are written under `.hackforge/bench/` and gitignored.
 
+Every run passes `--model` because the background service has no default. The harness uses the first model from `opencode models`; set `HACKFORGE_MODEL` to pin one.
+
 Only observed values are recorded. Missing usage data is `null`.
 
 ---
