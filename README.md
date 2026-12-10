@@ -1,5 +1,7 @@
 # HACKFORGE
 
+[![CI](https://github.com/CVShriram/hackforge/actions/workflows/ci.yml/badge.svg)](https://github.com/CVShriram/hackforge/actions/workflows/ci.yml)
+
 **An autonomous multi-agent software engineering team for hackathons, built on OpenCode V2.**
 
 HACKFORGE turns a problem statement into a planned, built, tested, reviewed, and pitch-ready product. A chief orchestrator runs a real 11-stage delivery graph, delegates each task to one of 21 specialist agents, enforces file-scope leases so parallel agents never collide, and refuses to mark work complete without evidence.
@@ -123,7 +125,7 @@ developer → qa-engineer → (failures) debugging-engineer → qa-engineer → 
 Global install (recommended for using HACKFORGE on any project):
 
 ```powershell
-git clone https://github.com/<you>/hackforge.git
+git clone https://github.com/CVShriram/hackforge.git
 cd hackforge
 node scripts/install.mjs --scope global --set-default
 ```

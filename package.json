@@ -26,6 +26,11 @@
     "software-engineering"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CVShriram/hackforge.git"
+  },
+  "homepage": "https://github.com/CVShriram/hackforge#readme",
   "files": [
     ".opencode",
     "bin",
